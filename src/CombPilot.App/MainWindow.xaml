@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="CombPilot.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="CombPilot">
+
+  <Grid x:Name="RootGrid">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="48" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Custom title bar: app icon and name, drawn into the Mica backdrop. -->
+    <Grid x:Name="AppTitleBar" Grid.Row="0" Padding="16,0,0,0" ColumnSpacing="12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Image Source="ms-appx:///Assets/AppIcon.png" Width="18" Height="18" VerticalAlignment="Center"
+             AutomationProperties.AccessibilityView="Raw" />
+      <TextBlock x:Name="AppTitleText" Grid.Column="1" Text="CombPilot" VerticalAlignment="Center"
+                 Style="{StaticResource CaptionTextBlockStyle}" />
+    </Grid>
+
+    <NavigationView
+        x:Name="Navigation"
+        Grid.Row="1"
+        IsBackButtonVisible="Collapsed"
+        IsSettingsVisible="True"
+        PaneDisplayMode="Auto"
+        OpenPaneLength="220"
+        CompactModeThresholdWidth="720"
+        ExpandedModeThresholdWidth="1400"
+        IsPaneOpen="False"
+        SelectionChanged="OnNavigationSelectionChanged"
+        ItemInvoked="OnNavigationItemInvoked"
+        DisplayModeChanged="OnNavigationDisplayModeChanged"
+        AutomationProperties.AutomationId="MainNavigation">
+      <NavigationView.MenuItems>
+        <NavigationViewItem x:Name="SearchNavItem" Content="Search" Tag="search" AutomationProperties.AutomationId="NavSearch">
+          <NavigationViewItem.Icon>
+            <FontIcon Glyph="&#xE721;" />
+          </NavigationViewItem.Icon>
+        </NavigationViewItem>
+      </NavigationView.MenuItems>
+      <NavigationView.FooterMenuItems>
+        <NavigationViewItem Content="About" Tag="about" AutomationProperties.AutomationId="NavAbout">
+          <NavigationViewItem.Icon>
+            <FontIcon Glyph="&#xE946;" />
+          </NavigationViewItem.Icon>
+        </NavigationViewItem>
+      </NavigationView.FooterMenuItems>
+
+      <Frame x:Name="ContentFrame" IsTabStop="False" />
+    </NavigationView>
+  </Grid>
+</Window>

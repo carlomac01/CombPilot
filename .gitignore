@@ -1,0 +1,35 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+AppPackages/
+BundleArtifacts/
+TestResults/
+*.binlog
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+
+# Signing material - never commit
+*.pfx
+*.p12
+*.snk
+*.cer
+
+# Local packaging output
+*.msix
+*.msixbundle
+
+# Search indexes and exported results can contain personal information - never commit
+*.cpidx
+*-results.csv
+
+# Local assistant instructions - not published
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.publish-scan.local.txt

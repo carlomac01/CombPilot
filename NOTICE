@@ -1,0 +1,18 @@
+CombPilot
+Copyright 2026 Carlo Cunanan
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The CombPilot source code and artwork in this repository are original works of Carlo Cunanan.
+Binary distributions of CombPilot also contain third-party components that are licensed separately by their
+owners; see THIRD-PARTY-NOTICES.md and the "licenses" folder of the distribution.
+
+CombPilot includes PdfPig (Apache License 2.0), which embeds Adobe CMap and glyph-list resources
+(BSD 3-Clause, Copyright Adobe Systems Incorporated), the Adobe Core 14 AFM font metrics (Copyright Adobe
+Systems Incorporated, distributed under Adobe's AFM terms), the sRGB2014 ICC profile (Copyright International
+Color Consortium) and a glyph list derived from Apache PDFBox. This product includes software developed at
+The Apache Software Foundation (https://www.apache.org/).
+
+CombPilot is an independent project and is not affiliated with, sponsored by or endorsed by Microsoft
+Corporation or Adobe Inc. Microsoft, Windows, Word, Excel, PowerPoint, OneDrive and WinUI are trademarks of
+the Microsoft group of companies. Adobe and PostScript are trademarks of Adobe Inc.

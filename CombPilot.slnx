@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CombPilot.App/CombPilot.App.csproj" />
+    <Project Path="src/CombPilot.Core/CombPilot.Core.csproj" />
+    <Project Path="src/CombPilot.Presentation/CombPilot.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CombPilot.Tests/CombPilot.Tests.csproj" />
+    <Project Path="tests/CombPilot.UiTests/CombPilot.UiTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/AssetGenerator/AssetGenerator.csproj" />
+  </Folder>
+</Solution>

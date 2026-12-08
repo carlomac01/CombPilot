@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CombPilot.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:app="using:CombPilot.App"
+    NavigationCacheMode="Required"
+    Loaded="OnLoaded">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <!-- A plain full-width Grid between the ScrollViewer and the width-limited panel keeps the content centred. -->
+    <Grid>
+    <StackPanel MaxWidth="{StaticResource PageMaxWidth}" Padding="{StaticResource PagePadding}" Spacing="16">
+      <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
+
+      <InfoBar Visibility="{x:Bind ViewModel.HasStatus, Mode=OneWay}"
+               IsOpen="{x:Bind ViewModel.HasStatus, Mode=OneWay}"
+               Severity="{x:Bind app:Converters.SeverityOf(ViewModel.StatusSeverity), Mode=OneWay}"
+               Title="{x:Bind ViewModel.StatusTitle, Mode=OneWay}"
+               Message="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+               CloseButtonCommand="{x:Bind ViewModel.DismissStatusCommand}"
+               AutomationProperties.AutomationId="SettingsStatus"
+               AutomationProperties.LiveSetting="Assertive" />
+
+      <!-- Reading documents -->
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Reading documents" Style="{StaticResource CardTitleStyle}" AutomationProperties.HeadingLevel="Level2" />
+
+          <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="Read scanned documents and pictures (OCR)" TextWrapping="Wrap" />
+              <TextBlock Style="{StaticResource CardDescriptionStyle}"
+                         Text="Uses the text recognition built into Windows, on this computer. Indexing takes longer for scanned documents." />
+              <TextBlock Text="{x:Bind ViewModel.OcrStatusText}" Margin="0,4,0,0" AutomationProperties.AutomationId="OcrStatus"
+                         Style="{StaticResource CardDescriptionStyle}" />
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.UseOcr, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.IsOcrAvailable}"
+                          OnContent="On" OffContent="Off" MinWidth="0" VerticalAlignment="Center"
+                          AutomationProperties.Name="Read scanned documents and pictures (OCR)" AutomationProperties.AutomationId="OcrToggle" />
+          </Grid>
+
+          <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+
+          <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="Update the index when CombPilot starts" TextWrapping="Wrap" />
+              <TextBlock Style="{StaticResource CardDescriptionStyle}"
+                         Text="Looks for new and changed documents. Unchanged documents are not read again." />
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.UpdateIndexOnStart, Mode=TwoWay}" OnContent="On" OffContent="Off" MinWidth="0"
+                          VerticalAlignment="Center" AutomationProperties.Name="Update the index when CombPilot starts"
+                          AutomationProperties.AutomationId="UpdateOnStartToggle" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- Appearance -->
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Appearance" Style="{StaticResource CardTitleStyle}" AutomationProperties.HeadingLevel="Level2" />
+          <RadioButtons Header="Theme" SelectedIndex="{x:Bind ViewModel.SelectedThemeIndex, Mode=TwoWay}" AutomationProperties.AutomationId="ThemeRadioButtons">
+            <x:String>Use Windows setting</x:String>
+            <x:String>Light</x:String>
+            <x:String>Dark</x:String>
+          </RadioButtons>
+        </StackPanel>
+      </Border>
+
+      <!-- Privacy and stored data -->
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Privacy and stored data" Style="{StaticResource CardTitleStyle}" AutomationProperties.HeadingLevel="Level2" />
+          <TextBlock Style="{StaticResource CardDescriptionStyle}"
+                     Text="CombPilot works entirely on this computer. It has no account, sends nothing over the internet and collects no telemetry. The text it reads from your documents is kept in an index that is encrypted for your Windows account. Searches are not saved or logged." />
+
+          <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="Search indexes" />
+              <TextBlock Text="{x:Bind ViewModel.StorageText, Mode=OneWay}" Style="{StaticResource CardDescriptionStyle}" AutomationProperties.AutomationId="StorageText" />
+              <TextBlock Text="{x:Bind ViewModel.IndexFolder}" Style="{StaticResource CardDescriptionStyle}" IsTextSelectionEnabled="True" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="Delete indexes…" VerticalAlignment="Center" Command="{x:Bind ViewModel.DeleteIndexesCommand}"
+                    AutomationProperties.AutomationId="DeleteIndexesButton" />
+          </Grid>
+
+          <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+
+          <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="Diagnostic logs" />
+              <TextBlock Style="{StaticResource CardDescriptionStyle}"
+                         Text="Logs record counts and errors only, never document text or what you searched for. They are deleted after 14 days." />
+              <TextBlock Text="{x:Bind ViewModel.LogsFolder}" Style="{StaticResource CardDescriptionStyle}" IsTextSelectionEnabled="True" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="Open logs folder" VerticalAlignment="Center" Command="{x:Bind ViewModel.OpenLogsFolderCommand}" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>
