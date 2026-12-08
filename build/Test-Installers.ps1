@@ -115,8 +115,10 @@ Write-Host '==> Upgrade to a newer .msi' -ForegroundColor Cyan
 $parts = $version.Split('.')
 $newer = '{0}.{1}.{2}' -f $parts[0], $parts[1], ([int]$parts[2] + 1)
 $upgradeOut = Join-Path $root 'artifacts\installer-test\upgrade'
-& dotnet build (Join-Path $root 'installer\msi\CombPilot.Msi.wixproj') -c Release --nologo -v:minimal `
-    "-p:InstallerPlatform=$Architecture" "-p:Version=$newer" "-p:OutputPath=$upgradeOut\" `
+# Separate intermediate folder and no incremental build, so nothing is reused from the release build.
+& dotnet build (Join-Path $root 'installer\msi\CombPilot.Msi.wixproj') -c Release --nologo -v:minimal --no-incremental `
+    "-p:InstallerPlatform=$Architecture" "-p:Version=$newer" "-p:OutputPath=$upgradeOut/" `
+    '-p:IntermediateOutputPath=obj\upgrade-test/' `
     "-p:AppPublishDir=$(Join-Path $root "artifacts\publish\win-$Architecture")"
 if ($LASTEXITCODE -ne 0) { throw "Building the upgrade .msi failed with exit code $LASTEXITCODE." }
 $newerMsi = Join-Path $upgradeOut "CombPilot-$newer-$Architecture.msi"
