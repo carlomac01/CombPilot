@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Updated Microsoft.Extensions.DependencyInjection and Microsoft.Extensions.Logging to 11.0.0 (adds
+  System.Diagnostics.DiagnosticSource 11.0.0, MIT), Microsoft.Windows.SDK.BuildTools to 10.0.28000.3231 and the test
+  framework xunit.v3 to 4.0.4.
+
 ## [1.0.1] - 2026-12-03
 
 ### Fixed

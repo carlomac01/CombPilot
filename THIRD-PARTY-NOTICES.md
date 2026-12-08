@@ -19,8 +19,8 @@ every binary release. The full dependency inventory, including build-time and te
 | ↳ sRGB2014.icc colour profile (embedded in UglyToad.PdfPig.dll) | — | ICC profile licence (see below) | this file |
 | ↳ "additional" glyph list (from Apache PDFBox) | — | Apache-2.0, The Apache Software Foundation | this file |
 | .NET runtime (Microsoft.NETCore.App) | 10.0 (self-contained) | MIT | `licenses/dotnet/LICENSE.txt`, `licenses/dotnet/THIRD-PARTY-NOTICES.txt` |
-| Microsoft.Extensions.DependencyInjection (+ Abstractions) | 10.0.14 | MIT | below |
-| Microsoft.Extensions.Logging (+ Abstractions, Options, Primitives) | 10.0.14 | MIT | below |
+| Microsoft.Extensions.DependencyInjection (+ Abstractions) | 11.0.0 | MIT | below |
+| Microsoft.Extensions.Logging (+ Abstractions, Options, Primitives, System.Diagnostics.DiagnosticSource) | 11.0.0 | MIT | below |
 | CommunityToolkit.Mvvm | 8.4.2 | MIT | below |
 | Markdig | 1.6.0 | BSD-2-Clause | below |
 | Windows App SDK (WinUI, Foundation, InteractiveExperiences, Base) | 2.6.5 | Microsoft Software License Terms – Microsoft Windows App SDK | `licenses/WindowsAppSDK/LICENSE.txt`, `NOTICE-WinUI.txt`, `NOTICE-Base.txt` |
@@ -111,7 +111,7 @@ Color Consortium, and may be copied, distributed, embedded, made, used, and sold
 
 ## MIT licence (applies to the MIT components above)
 
-Copyright (c) .NET Foundation and Contributors (.NET runtime, Microsoft.Extensions.*, CommunityToolkit.Mvvm)
+Copyright (c) .NET Foundation and Contributors (.NET runtime, Microsoft.Extensions.*, System.Diagnostics.DiagnosticSource, CommunityToolkit.Mvvm)
 
 ```
 The MIT License (MIT)
