@@ -57,8 +57,15 @@ function Invoke-Setup([string[]]$Arguments, [string]$Log) {
 }
 
 function Get-InstalledEntries {
-    @(Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' |
-        ForEach-Object { Get-ItemProperty $_.PSPath } |
+    # Installed apps lists two sources for the current user: the uninstall key (Setup.exe and script installs) and
+    # Windows Installer's per-user product data (.msi installs). Entries marked SystemComponent are hidden.
+    $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $keys = @(Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue)
+    $products = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData\$sid\Products"
+    if (Test-Path $products) {
+        $keys += @(Get-ChildItem $products | ForEach-Object { Get-Item (Join-Path $_.PSPath 'InstallProperties') -ErrorAction SilentlyContinue })
+    }
+    @($keys | Where-Object { $_ } | ForEach-Object { Get-ItemProperty $_.PSPath } |
         Where-Object { $_.DisplayName -eq 'CombPilot' -and $_.SystemComponent -ne 1 })
 }
 
