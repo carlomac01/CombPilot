@@ -30,9 +30,9 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        if (args.Length != 1)
+        if (args.Length is < 1 or > 2)
         {
-            Console.Error.WriteLine("Usage: AssetGenerator <output folder>");
+            Console.Error.WriteLine("Usage: AssetGenerator <app assets folder> [installer art folder]");
             return 2;
         }
 
@@ -51,7 +51,54 @@ internal static class Program
         WriteIco(Path.Combine(output, "AppIcon.ico"), [16, 20, 24, 32, 40, 48, 64, 256]);
 
         Console.WriteLine($"Assets written to {output}");
+
+        if (args.Length == 2)
+        {
+            WriteInstallerArt(Path.GetFullPath(args[1]));
+        }
+
         return 0;
+    }
+
+    /// <summary>Artwork for the .msi dialogs (24-bit BMP, sizes fixed by WixUI) and the Setup.exe window.</summary>
+    private static void WriteInstallerArt(string output)
+    {
+        Directory.CreateDirectory(output);
+
+        // Welcome and finish dialogs: navy band on the left with the icon; the text sits on white on the right.
+        var dialog = new DrawingVisual();
+        using (var dc = dialog.RenderOpen())
+        {
+            dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, 493, 312));
+            var band = new LinearGradientBrush(NavyLight, Navy, new Point(0, 0), new Point(0, 1));
+            band.Freeze();
+            dc.DrawRectangle(band, null, new Rect(0, 0, 164, 312));
+            DrawIcon(dc, new Rect(32, 40, 100, 100), plated: false);
+        }
+
+        SaveBmp(Rasterise(dialog, 493, 312), Path.Combine(output, "WixUIDialog.bmp"));
+
+        // Banner above the progress page: white, with the icon on the right and a thin rule along the bottom.
+        var banner = new DrawingVisual();
+        using (var dc = banner.RenderOpen())
+        {
+            dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, 493, 58));
+            DrawIcon(dc, new Rect(441, 7, 44, 44), plated: true);
+            dc.DrawRectangle(Solid(Line), null, new Rect(0, 57, 493, 1));
+        }
+
+        SaveBmp(Rasterise(banner, 493, 58), Path.Combine(output, "WixUIBanner.bmp"));
+        Save(RenderIcon(64), Path.Combine(output, "SetupLogo.png"));
+    }
+
+    private static void SaveBmp(BitmapSource bitmap, string path)
+    {
+        // Windows Installer dialogs show 24-bit bitmaps reliably, so drop the alpha channel.
+        var encoder = new BmpBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(new FormatConvertedBitmap(bitmap, PixelFormats.Bgr24, null, 0)));
+        using var stream = File.Create(path);
+        encoder.Save(stream);
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"  {Path.GetFileName(path)} ({bitmap.PixelWidth}x{bitmap.PixelHeight})"));
     }
 
     private static RenderTargetBitmap RenderIcon(int size, bool plated = true)

@@ -67,6 +67,15 @@ Key:
 | .NET SDK | 10.0.403 (global.json, roll-forward latestFeature) | MIT | Build |
 | CycloneDX (.NET tool) | 6.3.1 | Apache-2.0 | SBOM generation (`dotnet-tools.json`) |
 | tools/AssetGenerator (this repository) | – | Apache-2.0 | Generates original artwork using WPF (part of .NET) |
+| WixToolset.Sdk (MSBuild SDK) | 7.0.1 | MS-RL; binaries under the WiX Open Source Maintenance Fee EULA (`OSMFEULA.txt` in package) | Builds the `.msi` and `Setup.exe` installers (`installer/`) |
+| WixToolset.UI.wixext | 7.0.1 | as above | Standard `.msi` dialogs. The dialog definitions ship inside the `.msi` (see THIRD-PARTY-NOTICES.md) |
+| WixToolset.BootstrapperApplications.wixext | 7.0.1 | as above | Standard Setup window. It and the Burn engine ship inside `Setup.exe` (see THIRD-PARTY-NOTICES.md) |
+
+**WiX licence decision (2026-12-08).** WiX 7 builds only after its Open Source Maintenance Fee EULA is accepted
+(`AcceptEula=wix7` in `installer/Installer.props`). The project owner accepted it on 2026-12-08. The fee applies only
+to users with annual gross revenue of US$10,000 or more from revenue-generating use; CombPilot is free and earns no
+revenue. The EULA allows redistribution of the WiX parts under MS-RL with its notices, which THIRD-PARTY-NOTICES.md
+carries. Reassess if the project ever earns revenue.
 
 ## Windows features used at run time (part of Windows, not distributed)
 
@@ -80,5 +89,5 @@ Key:
 ## Vulnerability audit
 
 `NuGetAudit` runs on every restore (mode `all`, level `low`; warnings are errors). `build/Build-Release.ps1` and CI
-also run `dotnet list package --vulnerable --include-transitive` and fail on any finding. Result on 2026-11-06: no
+also run `dotnet list package --vulnerable --include-transitive` and fail on any finding. Result on 2026-12-08: no
 known vulnerable packages.

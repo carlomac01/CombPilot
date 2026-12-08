@@ -196,17 +196,22 @@ The release build also produces a CycloneDX SBOM and SHA-256 checksums.
 
 ## <img src="docs/images/icons/installation.svg" height="34" align="top" alt=""> Installation
 
-Download the latest version from [Releases][releases-link].
+Download one installer from [Releases][releases-link] and double-click it. Most PCs need **x64**; pick **arm64**
+only for an ARM-based PC (for example Snapdragon). You don't need administrator rights.
 
-| Package | How |
+| Download | What it is |
 |---|---|
-| Portable ZIP (x64 / ARM64) | `installer\Install-CombPilot.ps1 -ZipPath <zip>`: per user, no admin rights, adds a Start menu and Installed apps entry |
-| MSIX | Double-click or deploy with Intune; must be signed with a trusted certificate |
-| Devices that block unsigned executables | `./build/Install-DevHost.ps1` |
+| `CombPilot-<version>-x64-Setup.exe` / `-arm64-Setup.exe` | Setup window: Install, then Launch |
+| `CombPilot-<version>-x64.msi` / `-arm64.msi` | Windows Installer package, for example for scripted installs (`msiexec /i <file> /qn`) |
+
+Both install CombPilot for the current user into `%LOCALAPPDATA%\Programs\CombPilot`, add it to the Start menu and
+to **Settings > Apps > Installed apps**, where you uninstall it. Installing a newer version upgrades in place and
+keeps your settings and search indexes.
 
 > [!IMPORTANT]
-> Releases are not code-signed at the moment. Check each download against the SHA-256 checksums published with the
-> release. See [installer/README.md][installer-readme] for details.
+> The installers are not code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Select
+> **More info**, then **Run anyway**. GitHub shows a SHA-256 checksum next to each download, so you can check the
+> file you got. See [installer/README.md][installer-readme] for details, including updating from 1.0.1.
 
 <div align="right">
 

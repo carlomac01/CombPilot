@@ -5,7 +5,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-08
+
+### Added
+- Installers: `CombPilot-<version>-<x64|arm64>-Setup.exe` and `CombPilot-<version>-<x64|arm64>.msi`. Double-click to
+  install for the current user without administrator rights, with a Start menu shortcut, an Installed apps entry,
+  in-place upgrades and a clean uninstall. They replace the portable ZIP and the unsigned MSIX as release downloads.
+
 ### Changed
+- The software bill of materials (`CombPilot.sbom.cdx.json`) is now installed with the app.
 - Updated Microsoft.Extensions.DependencyInjection and Microsoft.Extensions.Logging to 11.0.0 (adds
   System.Diagnostics.DiagnosticSource 11.0.0, MIT), Microsoft.Windows.SDK.BuildTools to 10.0.28000.3231 and the test
   framework xunit.v3 to 4.0.4.

@@ -1,0 +1,70 @@
+<!--
+  Copyright (c) 2026 Carlo Cunanan.
+  SPDX-License-Identifier: Apache-2.0
+
+  CombPilot per-user .msi. Installs into %LOCALAPPDATA%\Programs\CombPilot with a Start menu shortcut and an
+  entry in Settings > Apps > Installed apps. Installing a newer version upgrades in place. Settings and search
+  indexes in %LOCALAPPDATA%\CombPilot belong to the user and are never touched by install, upgrade or uninstall.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="CombPilot"
+           Manufacturer="Carlo Cunanan"
+           Version="$(ProductVersion)"
+           UpgradeCode="6147E573-F941-47CD-830B-CD0DDBE9085A"
+           Scope="perUser"
+           Compressed="yes"
+           Language="1033">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of CombPilot is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!--
+      CombPilot 1.0.1 and earlier were installed by installer/Install-CombPilot.ps1 into the same folder, with the
+      same Start menu shortcut. Ask the user to remove that copy first rather than mixing two installs.
+    -->
+    <Property Id="SCRIPTINSTALL">
+      <RegistrySearch Id="ScriptInstallSearch" Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\CombPilot" Name="UninstallString" Type="raw" />
+    </Property>
+    <Launch Condition="Installed OR NOT SCRIPTINSTALL"
+            Message="An older copy of CombPilot, installed with Install-CombPilot.ps1, is on this PC. Uninstall it in Settings &gt; Apps &gt; Installed apps (your settings and search indexes are kept), then run this installer again." />
+
+    <!-- Settings > Apps > Installed apps -->
+    <Icon Id="AppIcon.ico" SourceFile="$(RepoRoot)src\CombPilot.App\Assets\AppIcon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPCOMMENTS" Value="Search inside documents" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/carlomac01/CombPilot" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/carlomac01/CombPilot/issues" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="CombPilot" />
+      </Directory>
+    </StandardDirectory>
+
+    <!-- Every file of the self-contained publish output (see AppPublishDir in CombPilot.Msi.wixproj). -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="!(bindpath.app)\**" />
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder">
+      <Shortcut Id="CombPilotShortcut"
+                Name="CombPilot"
+                Description="Search inside documents"
+                Target="[INSTALLFOLDER]CombPilot.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="AppIcon.ico" />
+      <RegistryValue Root="HKCU" Key="Software\CombPilot\Installer" Name="Shortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="Main" Title="CombPilot" AllowAbsent="no">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <!-- Welcome page with the licence, then progress and finish. -->
+    <ui:WixUI Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(RepoRoot)installer\msi\License.rtf" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(RepoRoot)installer\art\WixUIDialog.bmp" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(RepoRoot)installer\art\WixUIBanner.bmp" />
+  </Package>
+</Wix>

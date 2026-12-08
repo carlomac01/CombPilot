@@ -1,0 +1,30 @@
+<Project Sdk="WixToolset.Sdk/7.0.1">
+
+  <!--
+    CombPilot-<version>-<x64|arm64>.msi: a per-user Windows Installer package (no administrator rights).
+    Build: dotnet build installer/msi/CombPilot.Msi.wixproj -c Release -p:InstallerPlatform=x64 -p:AppPublishDir=<folder>
+    AppPublishDir is the self-contained publish output of src/CombPilot.App for the same architecture.
+  -->
+  <Import Project="..\Installer.props" />
+
+  <PropertyGroup>
+    <OutputName>CombPilot-$(Version)-$(InstallerPlatform)</OutputName>
+    <AppPublishDir Condition="'$(AppPublishDir)' == ''">$(RepoRoot)artifacts\publish\win-$(InstallerPlatform)\</AppPublishDir>
+    <!--
+      These validation rules assume per-machine folders. CombPilot installs per user into %LOCALAPPDATA%\Programs,
+      where Windows Installer tracks the files themselves rather than a registry key per component.
+      ICE03: the WinUI DLLs list about 90 languages (longer than the rule allows) and some resource DLLs use
+      newer language IDs (1152, 1153, 1169) missing from the rule table. Windows Installer accepts both.
+    -->
+    <SuppressIces>ICE03;ICE38;ICE64;ICE91</SuppressIces>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <BindPath Include="$(AppPublishDir)" BindName="app" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" />
+  </ItemGroup>
+
+</Project>

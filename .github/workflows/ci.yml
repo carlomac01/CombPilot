@@ -1,6 +1,7 @@
 # Continuous integration for CombPilot.
 # Runs on every push and pull request: restore, Release build (warnings are errors), tests (including Windows OCR),
-# dependency vulnerability audit, secret scan, SBOM and unsigned release artifacts. Publishing and signing are manual.
+# dependency vulnerability audit, secret scan, SBOM, unsigned installers and an install/upgrade/uninstall test.
+# Publishing and signing are manual.
 name: CI
 
 on:
@@ -67,15 +68,29 @@ jobs:
           $report
           if ($report -match 'has the following vulnerable packages') { throw 'Vulnerable packages found.' }
 
-      - name: Release artifacts (unsigned) and SBOM
+      - name: Installers (unsigned), SBOM and checksums
         shell: pwsh
         run: ./build/Build-Release.ps1 -SkipTests
 
-      - name: Upload artifacts
+      # Install, start, upgrade and uninstall on the clean runner, with both the .msi and Setup.exe (x64).
+      - name: Installer test
+        shell: pwsh
+        run: ./build/Test-Installers.ps1 -Architecture x64
+
+      - name: Upload installers
         uses: actions/upload-artifact@v7
         with:
-          name: combpilot-release-unsigned
-          path: |
-            artifacts/release/
-            artifacts/test-results/
+          name: combpilot-installers-unsigned
+          path: artifacts/release/
           if-no-files-found: error
+
+      - name: Upload other outputs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: combpilot-release-extras
+          path: |
+            artifacts/release-extras/
+            artifacts/test-results/
+            artifacts/installer-test/*.log
+          if-no-files-found: warn

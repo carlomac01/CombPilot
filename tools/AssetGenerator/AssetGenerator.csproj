@@ -2,7 +2,7 @@
 
   <!--
     Renders CombPilot's original artwork (icon, tiles, splash) from vector shapes defined in Program.cs.
-    Usage: run this project with the output folder as its only argument (src/CombPilot.App/Assets).
+    Usage: run this project with src/CombPilot.App/Assets and, optionally, installer/art as arguments.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

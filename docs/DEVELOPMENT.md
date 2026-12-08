@@ -85,17 +85,21 @@ show document text, so delete them after review and never commit them.
 ```
 
 The script builds and tests, audits dependencies for known vulnerabilities, and publishes self-contained builds.
-It then creates portable ZIPs and unsigned MSIX packages, a CycloneDX SBOM and `SHA256SUMS.txt` in
-`artifacts/release`. Where Windows blocks new executables, it can also block reading the newly built
-native executable for the device's own architecture, so build that architecture in CI. Sign the artifacts with the
-project owner's production certificate before publishing them; see [installer/README.md](../installer/README.md).
+It then builds the `.msi` and `Setup.exe` installers into `artifacts/release` (the release downloads), and portable
+ZIPs, symbols, a CycloneDX SBOM and `SHA256SUMS.txt` into `artifacts/release-extras`. `./build/Test-Installers.ps1`
+then installs, starts, upgrades and uninstalls the app on a PC where CombPilot is not installed (CI does this on
+every push). Where Windows blocks new executables, it can also block reading the newly built native executable
+for the device's own architecture, so build that architecture in CI. Releases are unsigned until the project
+owner has a production certificate; see [installer/README.md](../installer/README.md).
 
 ## Regenerating artwork
 
 ```powershell
 dotnet build tools/AssetGenerator
-dotnet exec tools/AssetGenerator/bin/Debug/net10.0-windows/AssetGenerator.dll src/CombPilot.App/Assets
+dotnet exec tools/AssetGenerator/bin/Debug/net10.0-windows/AssetGenerator.dll src/CombPilot.App/Assets installer/art
 ```
+
+The second folder receives the installer artwork (`.msi` dialog and banner bitmaps, `Setup.exe` logo).
 
 ## Coding conventions
 

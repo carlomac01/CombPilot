@@ -1,0 +1,20 @@
+<Project Sdk="WixToolset.Sdk/7.0.1">
+
+  <!--
+    CombPilot-<version>-<x64|arm64>-Setup.exe: a small Setup window (Install, Launch) around the .msi of the same
+    architecture. Build the .msi first; see build/Build-Release.ps1.
+  -->
+  <Import Project="..\Installer.props" />
+
+  <PropertyGroup>
+    <OutputType>Bundle</OutputType>
+    <OutputName>CombPilot-$(Version)-$(InstallerPlatform)-Setup</OutputName>
+    <MsiPath Condition="'$(MsiPath)' == ''">$(OutputPath)CombPilot-$(Version)-$(InstallerPlatform).msi</MsiPath>
+    <DefineConstants>$(DefineConstants);MsiPath=$(MsiPath)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.BootstrapperApplications.wixext" />
+  </ItemGroup>
+
+</Project>

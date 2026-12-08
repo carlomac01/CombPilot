@@ -17,6 +17,9 @@
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
     <!-- PDF text extraction (Apache-2.0). -->
     <PackageVersion Include="PdfPig" Version="0.1.16" />
+    <!-- Installers (build only, see installer/) -->
+    <PackageVersion Include="WixToolset.UI.wixext" Version="7.0.1" />
+    <PackageVersion Include="WixToolset.BootstrapperApplications.wixext" Version="7.0.1" />
     <!-- Tests -->
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>

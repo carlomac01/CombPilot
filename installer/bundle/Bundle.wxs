@@ -1,0 +1,34 @@
+<!--
+  Copyright (c) 2026 Carlo Cunanan.
+  SPDX-License-Identifier: Apache-2.0
+
+  CombPilot Setup.exe: shows Install with a link to the licence terms (Apache-2.0 and the third-party terms),
+  installs the per-user .msi of the same architecture without administrator rights, then offers Launch.
+  Uninstall from Settings > Apps.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <Bundle Name="CombPilot"
+          Manufacturer="Carlo Cunanan"
+          Version="$(ProductVersion)"
+          UpgradeCode="ACA7E6D3-FF5D-4E18-AF46-D023EAE5D5B6"
+          IconSourceFile="$(RepoRoot)src\CombPilot.App\Assets\AppIcon.ico"
+          AboutUrl="https://github.com/carlomac01/CombPilot"
+          HelpUrl="https://github.com/carlomac01/CombPilot/issues"
+          DisableModify="button">
+
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense"
+                                              LicenseUrl="https://github.com/carlomac01/CombPilot/blob/main/THIRD-PARTY-NOTICES.md"
+                                              LogoFile="$(RepoRoot)installer\art\SetupLogo.png"
+                                              ShowVersion="yes"
+                                              SuppressOptionsUI="yes" />
+    </BootstrapperApplication>
+
+    <!-- Shows a Launch button when setup finishes. Matches INSTALLFOLDER in installer/msi/Package.wxs. -->
+    <Variable Name="LaunchTarget" Value="[LocalAppDataFolder]Programs\CombPilot\CombPilot.exe" />
+
+    <Chain>
+      <MsiPackage SourceFile="$(MsiPath)" />
+    </Chain>
+  </Bundle>
+</Wix>
